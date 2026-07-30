@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- The Runway Bearing Compass application shell. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Runway Bearing Compass</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <main class="compass-app">
+      <section class="controls" aria-label="Runway controls">
+        <label class="heading-control" for="heading">
+          <span class="input-label">Runway Heading</span>
+          <span class="input-row">
+            <input id="heading" type="number" min="0" max="359" value="180" inputmode="numeric">
+            <span class="heading-degree" aria-hidden="true">°</span>
+          </span>
+        </label>
+      </section>
+
+      <section class="panel" aria-label="Runway bearing compass">
+        <div class="readout">
+          <span class="readout-label">Current Heading</span>
+          <output id="readout-value" class="readout-value" aria-live="polite">-</output>
+        </div>
+        <div class="compass-wrap">
+          <button class="marker" type="button" aria-label="Drag to set runway heading"></button>
+          <canvas id="compass" aria-label="Interactive runway bearing compass"></canvas>
+        </div>
+      </section>
+
+      <button id="north-control" class="north-control" type="button" aria-label="Rotate north clockwise">
+        <span class="north-vane" aria-hidden="true"><b>N</b></span>
+      </button>
+    </main>
+  </body>
+</html>
